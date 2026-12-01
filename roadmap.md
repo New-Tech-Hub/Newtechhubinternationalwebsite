@@ -18,3 +18,8 @@
 - [x] Set beginner-level course prices to at least ₦120,000 and enforce the floor for future edits in the database and admin editor.
 - [x] Add a Beginner · Basic level filter and visible course difficulty labels; verify selection on a 571px phone-sized preview.
 - [x] Add price-floor rule tests and verify all 13 published beginner courses meet the minimum.
+
+# Daily blog drafts
+- [ ] Add a public published-post feed and a private admin review/editor with publish, archive, and pause/resume controls.
+- [ ] Generate at most one AI blog draft per day through an authenticated, bounded, single-flight edge function; pause on permanent provider or credit failures.
+- [ ] Schedule one draft attempt daily at 10am Nigeria time and verify it remains a draft until admin publication.

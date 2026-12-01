@@ -47,6 +47,93 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_generation_control: {
+        Row: {
+          generation_enabled: boolean
+          last_error: string | null
+          last_generated_on: string | null
+          last_run_at: string | null
+          lock_until: string | null
+          paused_reason: string | null
+          rate_limit_failures: number
+          singleton: boolean
+          updated_at: string
+        }
+        Insert: {
+          generation_enabled?: boolean
+          last_error?: string | null
+          last_generated_on?: string | null
+          last_run_at?: string | null
+          lock_until?: string | null
+          paused_reason?: string | null
+          rate_limit_failures?: number
+          singleton?: boolean
+          updated_at?: string
+        }
+        Update: {
+          generation_enabled?: boolean
+          last_error?: string | null
+          last_generated_on?: string | null
+          last_run_at?: string | null
+          lock_until?: string | null
+          paused_reason?: string | null
+          rate_limit_failures?: number
+          singleton?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      blog_posts: {
+        Row: {
+          ai_generated: boolean
+          category: string
+          content: string
+          created_at: string
+          created_by: string | null
+          excerpt: string
+          generated_on: string | null
+          id: string
+          published_at: string | null
+          slug: string
+          status: string
+          tags: string[]
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          ai_generated?: boolean
+          category: string
+          content?: string
+          created_at?: string
+          created_by?: string | null
+          excerpt?: string
+          generated_on?: string | null
+          id?: string
+          published_at?: string | null
+          slug: string
+          status?: string
+          tags?: string[]
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          ai_generated?: boolean
+          category?: string
+          content?: string
+          created_at?: string
+          created_by?: string | null
+          excerpt?: string
+          generated_on?: string | null
+          id?: string
+          published_at?: string | null
+          slug?: string
+          status?: string
+          tags?: string[]
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       certifications: {
         Row: {
           certificate_number: string
