@@ -52,6 +52,7 @@ const Navigation = () => {
 
   const navLinks = ["Academy", "About", "Pricing", "Contact"];
   const externalLinks = [
+    { label: "Blog", path: "/blog" },
     { label: "News", path: "/news" },
     { label: "Team", path: "/team" },
     { label: "Community", path: "/community" },

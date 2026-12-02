@@ -185,6 +185,7 @@ export function BlogManagement({ userId }: BlogManagementProps) {
 
   const today = new Date().toISOString().slice(0, 10);
   const createdToday = control?.last_generated_on === today;
+  const generationInProgress = Boolean(control?.lock_until && Date.parse(control.lock_until) > Date.now());
 
   return (
     <div className="space-y-6">
@@ -204,9 +205,9 @@ export function BlogManagement({ userId }: BlogManagementProps) {
                 {changingSchedule ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : control?.generation_enabled ? <Pause className="mr-2 h-4 w-4" /> : <Play className="mr-2 h-4 w-4" />}
                 {control?.generation_enabled ? "Pause daily drafts" : "Resume daily drafts"}
               </Button>
-              <Button type="button" onClick={generateDraft} disabled={!control?.generation_enabled || generating || createdToday}>
+              <Button type="button" onClick={generateDraft} disabled={!control?.generation_enabled || generating || createdToday || generationInProgress}>
                 {generating ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
-                {generating ? "Preparing draft…" : createdToday ? "Today's draft is ready" : "Generate today's draft"}
+                {generating ? "Preparing draft…" : generationInProgress ? "Draft in progress" : createdToday ? "Today's draft is ready" : "Generate today's draft"}
               </Button>
             </div>
           </div>

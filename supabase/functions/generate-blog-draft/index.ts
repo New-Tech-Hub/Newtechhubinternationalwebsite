@@ -109,7 +109,7 @@ Deno.serve(async (request) => {
   const lockUntil = new Date(now.getTime() + LOCK_MINUTES * 60_000).toISOString();
   const { data: lease, error: leaseError } = await adminClient
     .from('blog_generation_control')
-    .update({ lock_until: lockUntil, last_run_at: now.toISOString(), updated_at: now.toISOString() })
+    .update({ lock_until: lockUntil, last_run_at: now.toISOString(), last_error: null, updated_at: now.toISOString() })
     .eq('singleton', true)
     .eq('generation_enabled', true)
     .or(`lock_until.is.null,lock_until.lt.${now.toISOString()}`)
@@ -256,6 +256,7 @@ Deno.serve(async (request) => {
     const controlUpdates: Record<string, unknown> = {
       last_error: message,
       rate_limit_failures: nextRateLimitFailures,
+      lock_until: null,
       ...(paused ? {
         generation_enabled: false,
         paused_reason: repeatedRateLimit

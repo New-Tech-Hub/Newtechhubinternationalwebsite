@@ -29,6 +29,7 @@ const Team = lazy(() => import("./pages/Team"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const News = lazy(() => import("./pages/News"));
+const Blog = lazy(() => import("./pages/Blog"));
 
 const LoadingSpinner = () => (
   <div className="flex items-center justify-center min-h-screen">
@@ -66,6 +67,8 @@ const AppContent = () => {
             <Route path="/academy" element={<AcademyCatalog />} />
             <Route path="/founder" element={<ProtectedRoute><Home /></ProtectedRoute>} />
             <Route path="/news" element={<News />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<Blog />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/academy/course/:id" element={<CourseDetail />} />
