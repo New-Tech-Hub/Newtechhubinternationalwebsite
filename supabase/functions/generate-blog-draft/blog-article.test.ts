@@ -1,5 +1,5 @@
 import { assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { parseGeneratedArticle, slugifyBlogTitle } from "./blog-article.ts";
+import { parseGeneratedArticle, slugifyBlogTitle } from "../_shared/blog-article.ts";
 
 Deno.test("parses a complete, categorized blog article", () => {
   const article = parseGeneratedArticle(JSON.stringify({
